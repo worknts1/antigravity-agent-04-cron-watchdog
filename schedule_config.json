@@ -1,0 +1,6 @@
+{
+  "cron": "0 9 * * 1",
+  "model": "Gemini 4 Hydrogen",
+  "prompt": "Run watchdog_audit.py on this workspace, run the test suite, and save WATCHDOG_REPORT.md as an Artifact.",
+  "notifications": true
+}
