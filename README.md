@@ -1,16 +1,18 @@
 # Agent 04 — 24/7 Local Repo Watchdog (`Scheduled Tasks` Cron Agent, 100% Free Tier)
 
-Part of the **QuantaScale 5 Free Antigravity Agents** collection.
+Part of the **QuantaScale 5 Free Antigravity Agents** toolkit.
 
 ## Why ChatGPT / Claude Web Can't Build This
-Web chatbots stop existing the second you close the browser tab—they cannot wake up on a recurring cron schedule on your local machine, scan your private repository, run tests, and notify you with an Artifact report.
+Web chatbots stop running the second you close the browser tab—they cannot wake up on a recurring cron schedule on your local machine, execute your test suite, check `git status`, catch leaked `.env` or syntax errors, and notify you with a saved `WATCHDOG_REPORT.md`.
 
-## How It Works on Free Antigravity (`Gemini 4 Hydrogen`)
-1. Open **Scheduled Tasks** in the Antigravity App Left Sidebar (or run `/schedule`).
-2. Set cron `0 9 * * 1` (every Monday 9 AM) using `schedule_config.json` and **Gemini 4 Hydrogen**.
-3. The agent runs `watchdog_audit.py`, executes tests, and leaves `WATCHDOG_REPORT.md` in your Artifacts pane.
+## Real Checks Built Into `watchdog_audit.py`
+- Auto-detects and executes `unittest` or `npm test` (`--auto-test` or `--run-tests "..."`)
+- Parses every `.py` file via AST to catch `SyntaxError` before deployment
+- Flags leaked `.env*` files, `>5MB` oversized files, and uncommitted git changes (`--check-git`)
+- Exits `1` on any alert (`--fail-on-alert`) and generates a timestamped `WATCHDOG_REPORT.md`.
 
-## Verify Locally
+## Ready Cron Prompt & Verification
+See [`PROMPT.md`](./PROMPT.md) and [`schedule_config.json`](./schedule_config.json).
 ```bash
 python -m unittest discover -s tests -v
 ```

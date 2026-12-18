@@ -1,6 +1,6 @@
 {
   "cron": "0 9 * * 1",
   "model": "Gemini 4 Hydrogen",
-  "prompt": "Run watchdog_audit.py on this workspace, run the test suite, and save WATCHDOG_REPORT.md as an Artifact.",
+  "prompt": "Run `python watchdog_audit.py --root . --auto-test --check-git --out WATCHDOG_REPORT.md --fail-on-alert` in this repository. Inspect WATCHDOG_REPORT.md and summarize any exposed .env files, syntax errors, dirty git files, or failing tests as an Artifact.",
   "notifications": true
 }
